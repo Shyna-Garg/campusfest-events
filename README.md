@@ -72,7 +72,7 @@ The editor saves the event settings together. Sections are ordered in the settin
 ## Assumptions and limits
 
 - Event scheduling, registration windows and date filters use India Standard Time. Events start and end on the same calendar day. Registration opens immediately if no start is set and ends at the event's end time if no registration end is set.
-- Name and email are required identity fields. Multiple reservations can share an email. The first configured phone field is indexed for display/search purposes through the stored contact value.
+- Name and email are required identity fields. Multiple reservations can share an email. The first answered phone field is stored separately for participant search.
 - A published event uses its saved settings immediately. Cancelled events disappear from public access and can be republished. Republished cancellations remain closed until reopened. An event slug is assigned once on creation.
 - Counted seats represent confirmed registrations. No temporary holds or participant-side cancellation flow are used.
 - The dashboard and CSV export load the matching rows together. For larger events, add pagination and streamed exports. Add reverse-proxy rate controls before opening the deployment to unrestricted traffic.
