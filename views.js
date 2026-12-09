@@ -159,7 +159,7 @@ function fieldControl(field, form) {
     return `<fieldset data-required-checks="${field.type === 'checkbox' && field.required}"><legend>${esc(label)}</legend>${field.options.map(option =>
       `<label class="check"><input type="${field.type}" name="${key}" value="${esc(option)}"${checked(submitted.includes(option))}${required(field.type === 'radio' && field.required)}>${esc(option)}</label>`).join('')}</fieldset>`;
   }
-  const attributes = field.type === 'tel' ? 'pattern="\\+?[0-9][0-9 ().\\-]{5,19}"' : field.type === 'number' ? 'step="any"' : '';
+  const attributes = field.type === 'tel' ? 'pattern="\\+?[0-9][0-9 .\\(\\)\\-]{5,19}"' : field.type === 'number' ? 'step="any"' : '';
   return input(key, label, submitted[0], { type: field.type, needed: field.required, max: field.type === 'email' ? 254 : 3000, more: attributes });
 }
 
