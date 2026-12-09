@@ -376,5 +376,6 @@ const dummyPasswordHash = hashPassword(token());
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const db = openDatabase(process.env.DATABASE_PATH || 'data/campusfest.sqlite');
   const port = Number(process.env.PORT || 3000);
-  buildServer(db).listen(port, () => console.log('CampusFest listening on http://localhost:' + port));
+  const host = process.env.HOST || '127.0.0.1';
+  buildServer(db).listen(port, host, () => console.log('CampusFest listening on ' + host + ':' + port));
 }

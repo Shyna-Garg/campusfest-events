@@ -29,7 +29,7 @@ To send emails, add a Resend API key and a verified sender address in `.env` as 
 
 ### Deployment
 
-Run `npm start` on a Node host with a persistent volume for `DATABASE_PATH`. Set `SECURE_COOKIES=true` behind HTTPS and use the host's assigned `PORT`. Keep SQLite on a local persistent filesystem and deploy a single Node instance. Store credentials as environment variables and omit the demo seed on a public deployment.
+Run `npm start` on a Node host with a persistent volume for `DATABASE_PATH`. Set `HOST=0.0.0.0` if required by the host, use its assigned `PORT`, and set `SECURE_COOKIES=true` behind HTTPS. Keep SQLite on a local persistent filesystem and deploy a single Node instance. Store credentials as environment variables and omit the demo seed on a public deployment.
 
 ## Stack and design
 
